@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login Form</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+}
+
+/* Main Layout */
+.main-container{
+    display:flex;
+    width:100%;
+    height:100vh;
+}
+
+/* Left Image Section (60%) */
+.image-section{
+    width:60%;
+    background:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f') no-repeat center center/cover;
+}
+
+/* Right Form Section (40%) */
+.form-section{
+    width:40%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+}
+
+/* Login Box */
+.login-container{
+    width:85%;
+    max-width:380px;
+}
+
+.login-form{
+    background:#fff;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.25);
+    transition:0.3s;
+}
+
+.login-form:hover{
+    transform:translateY(-5px);
+}
+
+.login-form h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#333;
+}
+
+.input-group{
+    margin-bottom:18px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:6px;
+    font-weight:600;
+    color:#555;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ddd;
+    outline:none;
+    transition:0.3s;
+}
+
+.input-group input:focus{
+    border-color:#667eea;
+    box-shadow:0 0 5px rgba(102,126,234,0.4);
+}
+
+.password-wrapper{
+    position:relative;
+}
+
+.toggle-password{
+    position:absolute;
+    right:10px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+    font-size:13px;
+    color:#667eea;
+}
+
+/* Forgot Password */
+.forgot-password{
+    text-align:right;
+    margin-bottom:15px;
+}
+
+.forgot-password a{
+    font-size:13px;
+    color:#667eea;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.forgot-password a:hover{
+    text-decoration:underline;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(to right,#667eea,#764ba2);
+    color:#fff;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    opacity:0.9;
+}
+
+.register-link{
+    text-align:center;
+    margin-top:18px;
+    font-size:14px;
+}
+
+.register-link a{
+    color:#667eea;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* Responsive */
+@media(max-width:900px){
+    .image-section{
+        display:none;
+    }
+    .form-section{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="main-container">
+
+    <!-- Left Image -->
+    <div class="image-section"></div>
+
+    <!-- Right Form -->
+    <div class="form-section">
+        <div class="login-container">
+            <form action="/Send_otp" method="post" class="login-form">
+                <h2>Forgot Password</h2>
+
+
+
+                <div class="input-group">
+                    Send Otp in <%=data.email%>
+                </div>
+
+                  <div class="input-group">
+                    <input type="number" min=6 name="otp" placeholder="Enter your OTP" required>
+                </div>
+
+
+                <button type="submit">Verfiy OTP</button>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

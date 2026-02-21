@@ -25,9 +25,9 @@ app.get("/create_account",(req,res)=>{
 app.post("/register",async (req, res) => {
     const { user_name, user_email,user_mobile, user_password,user_dob } = req.body;
 
-    const sql = "INSERT INTO users (user_name, user_email,user_mobile, user_password,dob) VALUES (?, ?, ? ,?)";
+    const sql = "INSERT INTO users (user_name, user_email,user_mobile, user_password,dob) VALUES (?, ?, ? ,? , ?)";
 
-    var data = await exe(sql,[user_name,user_email,user_password,user_dob]);
+    var data = await exe(sql,[user_name,user_email,user_mobile,user_password,user_dob]);
     res.redirect("/");
 
 });
@@ -53,5 +53,16 @@ app.post("/check_login", async (req, res) => {
     res.redirect("/")
   }
 });
+
+app.get("/forgot_password",(req,res)=>{
+  res.render("froget.ejs")
+})
+
+app.post("/Send_otp",(req,res)=>{
+  var email = req.body.user_email;
+  var data = {"email":email}
+  console.log(data)
+  res.render("check_otp.ejs",{data})
+})
 
 app.listen(1000);
