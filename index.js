@@ -4,8 +4,19 @@ import exe from "./conn.js";
 import userRoute from "./routes/user.js";
 import adminRoute from "./routes/admin.js";
 import managerRoute from "./routes/manager.js";
+import nodemailer from 'nodemailer'
+import session from 'express-session'
+import bcrypt from "bcrypt";
 
 const app = express();
+
+app.use(
+  session({
+    secret: "mysecretkey",
+    resave: false,
+    saveUninitialized: true,
+  })
+);
 
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.json());
@@ -31,38 +42,89 @@ app.post("/register",async (req, res) => {
     res.redirect("/");
 
 });
-
 app.post("/check_login", async (req, res) => {
-  const d = req.body;
 
-  const sql = `SELECT * FROM users WHERE user_email ='${d.user_email}' AND user_password = '${d.user_password}' AND status='active'`;
+    const { user_email, user_password } = req.body;
 
-  const data = await exe(sql);
+    const sql = "SELECT * FROM users WHERE user_email = ? AND status = 'active'";
+    const data = await exe(sql, [user_email]);
 
-  if (data.length > 0) {
-    if (data[0].role === "user") {
+    if (data.length === 0) {
+      return res.redirect("/");
+    }
+
+    const user = data[0];
+
+    // 2️⃣ Compare password
+    const isMatch = await bcrypt.compare(user_password, user.user_password);
+
+    if (!isMatch) {
+      return res.redirect("/");
+    }
+
+    if (user.role === "user") {
       res.redirect("/user");
-    } else if (data[0].role === "admin") {
+    } else if (user.role === "admin") {
       res.redirect("/admin");
-    } else if (data[0].role === "manager") {
+    } else if (user.role === "manager") {
       res.redirect("/manager");
     }
-  } else {
-    // res.send("Invalid");
-    // alert("Invalid user and Password")
-    res.redirect("/")
-  }
+
 });
 
 app.get("/forgot_password",(req,res)=>{
   res.render("froget.ejs")
 })
 
-app.post("/Send_otp",(req,res)=>{
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: "dattapadre357@gmail.com",      // your email
+    pass: "tjcq ggke vqpi pktu"    // Gmail App Password
+  }
+});
+
+app.post("/Send_otp", async(req,res)=>{
   var email = req.body.user_email;
   var data = {"email":email}
-  console.log(data)
+
+  var otp = Math.floor(100000 + Math.random() * 900000);
+  req.session.OTP = otp;
+
+    const mailOptions = {
+      from: "dattapadre357@gmail.com",
+      to: email,
+      subject:`OTP ${otp}`,
+      text:"Byyyyy"
+    };
+
+    const info = await transporter.sendMail(mailOptions);
+
+  console.log(req.session.OTP);
   res.render("check_otp.ejs",{data})
+})
+
+app.post("/verify-otp",(req,res)=>{
+
+  if(req.session.OTP == req.body.otp){
+    var data ={"email":req.body.email}
+    console.log(data)
+    res.render("NewPassword.ejs",{data});
+  }else{
+    res.send("wrong otp ")
+  }
+  
+})
+
+app.post("/change-password",async(req,res)=>{
+  var d = req.body;
+
+  var hashedPassword = await bcrypt.hash(d.newpassword, 10);
+
+  const sql = "UPDATE users SET user_password = ? WHERE user_email = ?";
+
+  await exe(sql, [hashedPassword, d.email]);
+  res.redirect("/")
 })
 
 app.listen(1000);

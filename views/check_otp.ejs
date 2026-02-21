@@ -169,7 +169,7 @@ button:hover{
     <!-- Right Form -->
     <div class="form-section">
         <div class="login-container">
-            <form action="/Send_otp" method="post" class="login-form">
+            <form action="/verify-otp" method="post" class="login-form">
                 <h2>Forgot Password</h2>
 
 
@@ -180,6 +180,7 @@ button:hover{
 
                   <div class="input-group">
                     <input type="number" min=6 name="otp" placeholder="Enter your OTP" required>
+                    <input type="hidden"  name="email" value="<%=data.email%>">
                 </div>
 
 
